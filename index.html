@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameHub - Welcome and Info</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header Banner -->
+    <header class="header-banner">
+        <div class="header-content">
+            <h1>🎮 GameHub</h1>
+            <p class="tagline">Play • Learn • Compete • Achieve</p>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <button class="menu-toggle" onclick="toggleMenu()">☰ Menu</button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#welcome" onclick="navigateTo('welcome')">Welcome & Info</a></li>
+                <li><a href="#games" onclick="navigateTo('games')">Games</a></li>
+                <li><a href="#chapters" onclick="navigateTo('chapters')">Chapters</a></li>
+                <li><a href="#challenges" onclick="navigateTo('challenges')">Challenges</a></li>
+                <li><a href="#leaderboard" onclick="navigateTo('leaderboard')">Leaderboard</a></li>
+                <li><a href="#contact" onclick="navigateTo('contact')">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Welcome Section -->
+        <section id="welcome" class="content-section active">
+            <h2>Welcome to GameHub</h2>
+            <div class="content-box">
+                <h3>About GameHub</h3>
+                <p>
+                    GameHub is an interactive learning platform designed to make education engaging, fun, and rewarding. 
+                    We combine games, structured learning paths, and competitive elements to create an immersive educational experience.
+                </p>
+                <p>
+                    Whether you're solving math problems, mastering vocabulary, or tackling brain-teasing puzzles, 
+                    GameHub provides a comprehensive gaming and learning environment for players of all skill levels.
+                </p>
+            </div>
+
+            <div class="content-box">
+                <h3>How It Works</h3>
+                <ul>
+                    <li><strong>Play Games:</strong> Choose from a variety of educational games</li>
+                    <li><strong>Progress Through Chapters:</strong> Master each chapter to unlock new challenges</li>
+                    <li><strong>Complete Challenges:</strong> Test your skills with difficulty-based challenges</li>
+                    <li><strong>Climb the Leaderboard:</strong> Compete globally and earn rankings</li>
+                    <li><strong>Track Your Progress:</strong> View detailed statistics and achievements</li>
+                </ul>
+            </div>
+
+            <div class="content-box">
+                <h3>Key Features</h3>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <div class="feature-icon">🎮</div>
+                        <h4>Multiple Games</h4>
+                        <p>Math Quest, Word Wizard, Puzzle Palace, Trivia Triumph and more</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">📚</div>
+                        <h4>Structured Learning</h4>
+                        <p>Progress through organized chapters with clear learning objectives</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🏆</div>
+                        <h4>Leaderboards</h4>
+                        <p>Compete globally and track your ranking across different time periods</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">📊</div>
+                        <h4>Progress Tracking</h4>
+                        <p>View detailed statistics and monitor your learning progress</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">⭐</div>
+                        <h4>Challenges</h4>
+                        <p>Complete challenges with varying difficulty levels</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">👤</div>
+                        <h4>User Profile</h4>
+                        <p>Personalized profile with achievements and statistics</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-box">
+                <h3>Getting Started</h3>
+                <ol>
+                    <li>Navigate to the <a href="#games" onclick="navigateTo('games')">Games</a> section</li>
+                    <li>Select a game that interests you</li>
+                    <li>Start with Chapter 1 and progress at your own pace</li>
+                    <li>Complete challenges to earn points and climb the leaderboard</li>
+                    <li>Check your <a href="#profile" onclick="navigateTo('profile')">Profile</a> to track your progress</li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- Games Section -->
+        <section id="games" class="content-section">
+            <h2>Available Games</h2>
+            
+            <div id="gamesList" class="games-list">
+                <!-- Games will be populated by JavaScript -->
+            </div>
+
+            <!-- Game Detail Modal -->
+            <div id="gameModal" class="modal">
+                <div class="modal-content">
+                    <span class="close" onclick="closeGameModal()">&times;</span>
+                    <h2 id="modalGameTitle"></h2>
+                    <p id="modalGameDescription"></p>
+                    
+                    <div class="tabs">
+                        <button class="tab-button active" onclick="switchTab('chapters')">Chapters</button>
+                        <button class="tab-button" onclick="switchTab('challenges')">Challenges</button>
+                    </div>
+
+                    <div id="chapters" class="tab-content active">
+                        <div id="chaptersList"></div>
+                    </div>
+
+                    <div id="challenges" class="tab-content">
+                        <div id="challengesList"></div>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button onclick="playGame()" class="btn btn-primary">Play Game</button>
+                        <button onclick="closeGameModal()" class="btn btn-secondary">Close</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chapters Section -->
+        <section id="chapters" class="content-section">
+            <h2>Chapters</h2>
+            <div class="content-box">
+                <p>Chapters are structured learning modules within each game. Progress through chapters sequentially, unlocking new content as you complete each one.</p>
+            </div>
+            <div id="chaptersSummary" class="chapters-summary">
+                <!-- Will be populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Challenges Section -->
+        <section id="challenges" class="content-section">
+            <h2>Challenges</h2>
+            <div class="content-box">
+                <p>Challenges are special tasks within games that test your skills at different difficulty levels: Easy, Medium, and Hard. Completing challenges earns you bonus points!</p>
+            </div>
+            <div id="challengesSummary" class="challenges-summary">
+                <!-- Will be populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Leaderboard Section -->
+        <section id="leaderboard" class="content-section">
+            <h2>Leaderboard</h2>
+            
+            <div class="leaderboard-filters">
+                <button class="filter-btn active" onclick="filterLeaderboard('global')">Global</button>
+                <button class="filter-btn" onclick="filterLeaderboard('weekly')">Weekly</button>
+                <button class="filter-btn" onclick="filterLeaderboard('monthly')">Monthly</button>
+            </div>
+
+            <div id="leaderboardTable" class="leaderboard-table">
+                <!-- Will be populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="content-section">
+            <h2>Contact & Support</h2>
+            
+            <div class="content-box">
+                <h3>Have Questions?</h3>
+                <p>If you have any questions about GameHub, need technical support, or have feedback, please reach out to us:</p>
+                
+                <div class="contact-info">
+                    <p><strong>Email:</strong> <a href="mailto:support@gamehub.com">support@gamehub.com</a></p>
+                    <p><strong>Phone:</strong> (555) 123-4567</p>
+                    <p><strong>Hours:</strong> Monday - Friday, 9:00 AM - 5:00 PM</p>
+                </div>
+            </div>
+
+            <div class="content-box">
+                <h3>Frequently Asked Questions</h3>
+                <details>
+                    <summary>How do I unlock locked chapters?</summary>
+                    <p>Locked chapters unlock automatically as you complete the chapters before them. Complete all challenges in a chapter to fully unlock the next one.</p>
+                </details>
+                <details>
+                    <summary>How are leaderboard rankings calculated?</summary>
+                    <p>Rankings are based on your total score. Score increases when you complete chapters, challenges, and reach milestones in games.</p>
+                </details>
+                <details>
+                    <summary>Can I reset my progress?</summary>
+                    <p>Yes, you can reset your progress in your profile settings. Note that this action cannot be undone.</p>
+                </details>
+                <details>
+                    <summary>Are there any achievements or badges?</summary>
+                    <p>Currently, GameHub tracks your completion percentage and rankings. Future updates will include achievement badges and special rewards.</p>
+                </details>
+            </div>
+
+            <div class="content-box">
+                <h3>Send Us Feedback</h3>
+                <form class="feedback-form" onsubmit="submitFeedback(event)">
+                    <input type="email" placeholder="Your Email" required>
+                    <textarea placeholder="Your feedback or suggestion..." required></textarea>
+                    <button type="submit" class="btn btn-primary">Submit Feedback</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Profile Section -->
+        <section id="profile" class="content-section">
+            <h2>Your Profile</h2>
+            <div class="profile-card">
+                <div class="profile-header">
+                    <div class="profile-avatar">👤</div>
+                    <div class="profile-info">
+                        <h3 id="profileUsername">Your Username</h3>
+                        <p id="profileStats"></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-box">
+                <h3>Your Progress</h3>
+                <div id="progressList" class="progress-grid">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 GameHub. All rights reserved.</p>
+        <p>Made with ❤️ for gamers and learners</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
